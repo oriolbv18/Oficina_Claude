@@ -26,7 +26,7 @@
 | Agent | **Nai** | `agents/nai.md` | Apunts de qualsevol assignatura a partir de PDF, fotos, diapositives i temari |
 | Agent | **Gabriel Osorio** | `agents/gabriel-osorio.md` | Webs i apps (pensades per a iPad i iPhone) |
 | Agent | **Carol G** | `agents/carol-g.md` | Correctora: revisa amb ulls nous la feina de Nai i de Gabriel, i els exercicis de l'usuari amb els criteris del professor |
-| Skill | Disseny d'apunts | `skills/disseny-apunts/` | Plantilla fixa: teoria interactiva + esquema A4 horitzontal |
+| Skill | Disseny d'apunts | `skills/disseny-apunts/` | Tres plantilles fixes en HTML: Apunts, Formulari i Targetes i qüestionari |
 | Skill | Disseny d'apps | `skills/disseny-apps/` | Normes de disseny d'apps per a iOS |
 | Skill | Profe | `skills/profe/` | Explicacions pas a pas, com a classe |
 | Skill | Examen | `skills/examen/` | Simulacres, targetes i qüestionaris amb l'estructura real de l'examen |
@@ -70,7 +70,7 @@ L'usuari té els apunts com a **artefactes de claude.ai**. Aquest resum s'ha fet
 | Artefacte | Assignatura | Què té de bo |
 |---|---|---|
 | **Exponencial: derivar i integrar** | Càlcul | Full d'estudi serè: font Literata, fons blanc, carmí per a regles i avisos i blau per als exemples. Requadre de «regles d'or» a dalt i gràfica SVG de eˣ amb tangents al costat. Taules «funció → exponent → derivada → resultat». Diagrama de flux «Quin mètode faig servir?» amb passos numerats. Seccions «Errors típics» i «Practica». **Té CSS d'impressió A4 complet.** |
-| **Àlgebra i Geometria – Quan et demanin… (Temes 3 i 4)** | Àlgebra | Claude Doc amb una taula de tres columnes: **«Quan et demanin…» → «Fes…» → «Ex.»** (codi de l'exercici on es va fer). Una secció «Per revisar als teus exercicis» amb els errors concrets de l'usuari i el resultat correcte. Fórmules en Unicode. **És el format més útil per a l'esquema imprimible.** |
+| **Àlgebra i Geometria – Quan et demanin… (Temes 3 i 4)** | Àlgebra | Claude Doc amb una taula de tres columnes: **«Quan et demanin…» → «Fes…» → «Ex.»** (codi de l'exercici on es va fer). Una secció «Per revisar als teus exercicis» amb els errors concrets de l'usuari i el resultat correcte. Fórmules en Unicode. **Aquesta taula va als Apunts. Al Formulari, només si cap sense afegir fulls.** |
 | **Teoria Control 2** | Física | Targetes que giren en 3D, amb «La sé / No la sé», progrés guardat a `localStorage`, filtre per tema amb xips de colors, «Només les que no sé», «Barreja» i dreceres de teclat. Qüestionari d'una pregunta cada vegada amb opcions barrejades, explicació en cada resposta, resultat per tema i «Torna a fer les fallades». Fons de paper mil·limetrat. Fonts Space Grotesk, Inter i IBM Plex Mono. |
 | **Repàs Control 2** | Física | Estructura del control amb punts per apartat, «Constants i unitats», requadres de fórmula, caixes de «trampa», «Errors que penalitzen» i checklist «Abans d'entregar». |
 | **Simulacions Control 2** | Física | «Quina nota necessites», normes de correcció del professor, simulacres amb la solució plegada i la frase «Les solucions s'han comprovat numèricament». |
@@ -86,7 +86,7 @@ L'usuari té els apunts com a **artefactes de claude.ai**. Aquest resum s'ha fet
 - **Un color per tema o bloc**, que es repeteix a xips, punts, vores i etiquetes.
 - Requadres semàntics: regla o fórmula clau, exemple treballat, compte/trampa, error típic.
 - Exemples treballats amb **passos numerats**, solucions desplegables i comprovació final (✓).
-- Fórmules amb **MathJax 3 (SVG)**: és el que fan servir tots els apunts actuals. Vegeu la decisió D2.
+- Fórmules amb **MathJax 3 (SVG)**: és el que fan servir tots els apunts actuals (decidit).
 - Progrés a `localStorage` amb una clau pròpia per a cada document.
 - `prefers-reduced-motion` respectat.
 
@@ -132,8 +132,15 @@ Proposta de bloc. Ajusta-la amb el que hagis après al pas 1:
 - Fórmules al xat en text Unicode llegible (vₒ, r², √, ∫). Mai LaTeX ni etiquetes HTML al xat. LaTeX només dins dels HTML.
 - Si et dic «pista», dona'm només el primer pas.
 
+## Apunts: abans d'encarregar-los a Nai
+Quan et demani apunts, **tu (el xat principal)** em fas aquestes preguntes amb l'eina de preguntes d'opcions (AskUserQuestion), totes de cop. **Salta les que ja hagi respost al meu missatge.** Després passes l'encàrrec complet a Nai.
+1. Són **apunts nous** o una **actualització**? (Si és una actualització, quin fitxer.)
+2. Quin tipus: **Apunts**, **Formulari** o **Targetes i qüestionari**?
+3. Algun **element especial**? No / Sí (que l'escrigui).
+També cal saber l'assignatura, el tema i el material (fitxers i pàgines), si no ho he dit.
+
 ## El meu equip (agents a ~/.claude/agents)
-- Apunts → **Nai**. Webs i apps → **Gabriel Osorio**. Revisió important → **Carol G** (només si ho demano o si és una entrega important: gasta més).
+- Apunts → **Nai** (sempre amb l'encàrrec ja decidit amb les preguntes d'abans). Webs i apps → **Gabriel Osorio**. Revisió important → **Carol G** (només si ho demano o si és una entrega important: gasta més).
 - Un sol agent alhora, mai en paral·lel, si no ho demano.
 - Encàrrecs concrets: quin tema, quines pàgines, quin fitxer.
 - Skills: profe (explicar), examen (preparar exàmens), treballs (documents i Excel), disseny-apunts, disseny-apps.
@@ -170,8 +177,8 @@ Crea `install.ps1` en aquest pas (només per al `CLAUDE.md`) i prova'l.
   - targetes que giren amb progrés;
   - qüestionari amb explicació, resultat per tema i «Torna a fer les fallades».
 
-  Per a aquests dos últims, fes servir el patró de *Teoria Control 2*.
-- La sortida HTML segueix la skill `disseny-apunts`.
+  Per a aquests dos últims, fes servir la plantilla `plantilla-targetes.html` de la skill `disseny-apunts`.
+- Sempre en HTML, amb la skill `disseny-apunts` i MathJax.
 
 **Prova:** una explicació d'un exercici de Càlcul i un mini simulacre de 3 exercicis.
 
@@ -179,54 +186,104 @@ Crea `install.ps1` en aquest pas (només per al `CLAUDE.md`) i prova'l.
 
 ### Pas 4 · **Nai** + skill **disseny-apunts**
 
+#### Com es fa un encàrrec d'apunts
+
+```
+L'usuari demana apunts
+   │
+   ▼
+Xat principal: fa les preguntes que falten (AskUserQuestion, totes de cop)
+   1. Nous o actualització?            → si és actualització: quin fitxer
+   2. Tipus: Apunts / Formulari / Targetes i qüestionari
+   3. Element especial: No / Sí (text lliure)
+   + assignatura, tema i material, si no s'han dit
+   │
+   ▼
+Encàrrec complet a Nai ──► Nai el fa amb la plantilla del tipus triat ──► comprovacions ──► entrega
+```
+
+- **Si el missatge de l'usuari ja respon alguna pregunta, no es torna a fer.** Si les respon totes, es passa directament a Nai.
+- **Les preguntes les fa el xat principal, no Nai:** un subagent no es pot aturar a preguntar a l'usuari mentre treballa (confirma-ho a la documentació del pas 0). Per això Nai sempre rep l'encàrrec ja decidit. Si tot i així li falta alguna dada imprescindible, s'atura i torna la pregunta al xat principal, en comptes d'inventar-se-la.
+- **Sempre en HTML.**
+- **Fórmules: MathJax 3 (SVG).** Està decidit.
+- **Internet:** no importa si cal connexió. Les fonts i MathJax es poden carregar des d'internet.
+
+#### Els tres tipus
+
+| Tipus | Com és | Plantilla |
+|---|---|---|
+| **Apunts** | **Índex a l'esquerra** amb tots els continguts. Interactiu, amb **gràfiques i dibuixos**, tot ben explicat, amb **exemples treballats** i **exercicis per fer**. | `plantilla-apunts.html` |
+| **Formulari** | **El mínim de fulls possible**, amb només l'imprescindible: fórmules i conceptes clau. Separació coherent entre blocs, colors i disseny simplificat i bonic. **S'ha d'imprimir bé amb Ctrl+P.** | `plantilla-formulari.html` |
+| **Targetes i qüestionari** | Targetes de teoria i qüestionari de teoria. | `plantilla-targetes.html` |
+
 **`skills/disseny-apunts/`**
 ```
-SKILL.md                 ← normes i com fer servir la plantilla
-plantilla-teoria.html    ← esquelet complet amb tot el CSS i JS (només s'hi omple el contingut)
-plantilla-esquema.html   ← esquelet A4 horitzontal
-components.md            ← fragments HTML de cada component, per copiar
+SKILL.md                    ← normes comunes i quan fer servir cada plantilla
+plantilla-apunts.html       ← esquelet complet amb tot el CSS i JS (només s'hi omple el contingut)
+plantilla-formulari.html
+plantilla-targetes.html
+components.md               ← fragments HTML de cada component, per copiar
 ```
-**Per què la plantilla és un fitxer:** Nai la copia i només hi escriu el contingut. Així no ha de regenerar 300 línies de CSS cada vegada (**estalvi de tokens**) i tots els apunts queden iguals.
+**Per què les plantilles són fitxers:** Nai copia la del tipus triat i només hi escriu el contingut. Així no ha de regenerar centenars de línies de CSS cada vegada (**estalvi de tokens**) i tots els apunts del mateix tipus queden iguals.
 
-**HTML 1: teoria interactiva**
-- **Índex lateral** fix en pantalla ample (iPad horitzontal i PC). Al mòbil es converteix en una fila de xips a dalt.
-- Capçalera amb una línia petita a sobre (assignatura · tema · data), títol, entradeta i xips de temes de colors.
+**Normes comunes a les tres plantilles**
+- `viewport-fit=cover`, àrees segures, tema clar/fosc amb un botó, variables CSS, un trio de fonts i un color per a cada bloc (vegeu la secció 2).
+- MathJax 3 SVG, amb les fórmules llargues que es puguin desplaçar en horitzontal.
+- `prefers-reduced-motion` respectat.
+
+**1. Apunts**
+- **Índex lateral fix a l'esquerra** amb totes les seccions, que marca la secció on ets. Al mòbil es converteix en un menú que es pot plegar.
+- Capçalera: una línia petita a sobre (assignatura · tema · data), títol, entradeta i xips de temes.
 - Components:
-  - requadre de **regles d'or**;
+  - regles d'or;
   - targetes de concepte;
   - **exemple treballat** amb passos numerats i comprovació ✓;
   - requadre **Compte!** amb els errors típics;
   - taula **«Quan et demanin… → Fes…»**;
-  - **solucions desplegables** (`<details>`).
-- **Gràfics interactius**: SVG o canvas amb sliders. Three.js només si el 3D ajuda de debò, com a *Camp elèctric en 3D*.
-- **Caselles «Ja ho entenc»** a cada secció, amb progrés a `localStorage` i una barra de progrés.
-- Opcional: targetes i qüestionari al final, amb el patró de *Teoria Control 2*.
-- **Tema clar/fosc**, àrees segures, `prefers-reduced-motion`, i CSS d'impressió decent.
+  - **exercicis per fer** amb la solució desplegable (`<details>`).
+- **Gràfiques i dibuixos interactius**: SVG o canvas amb sliders. Three.js només si el 3D ajuda de debò, com a *Camp elèctric en 3D*.
+- **Caselles «Ja ho entenc»** a cada secció, amb progrés a `localStorage`.
 
-**HTML 2: esquema imprimible**
-- `@page { size: A4 landscape; margin: 8mm }`, 3 o 4 columnes, lletra d'unes 9 pt, **d'1 a 3 pàgines**.
-- Dens: fórmules, conceptes, la taula «Quan et demanin… → Fes…» i els errors típics. Res interactiu.
-- `print-color-adjust: exact` i `break-inside: avoid` a cada bloc.
-- S'ha de veure bé amb Ctrl+P, **sense botó d'imprimir**.
+**2. Formulari**
+- A4. Tria l'orientació i el nombre de columnes que donin **menys fulls**. Per defecte: horitzontal, 3 o 4 columnes, lletra d'unes 9 pt i `@page { margin: 8mm }`.
+- Només fórmules i conceptes clau, amb una frase curta quan calgui. Res d'exemples llargs ni d'interactivitat.
+- Blocs de colors per tema, amb **la mateixa separació a tot arreu** (una escala d'espais fixa), `break-inside: avoid` i `print-color-adjust: exact`.
+- Ha de quedar igual de bé a la pantalla que en paper, **sense botó d'imprimir**.
+- **Comprovació obligatòria:** imprimeix-lo en PDF amb el navegador sense finestra i compta els fulls. Si es pot fer en un full menys sense que es llegeixi malament, ajusta'l.
 
-**`agents/nai.md`**
+**3. Targetes i qüestionari**
+- Patró de *Teoria Control 2*:
+  - targetes que giren, amb «La sé / No la sé», filtre per tema, «Només les que no sé», «Barreja» i dreceres de teclat;
+  - qüestionari d'una pregunta cada vegada, amb les opcions barrejades, una explicació a cada resposta, el resultat per tema i «Torna a fer les fallades».
+- Només de **teoria** (conceptes, definicions, «per què passa»). No hi va cap problema numèric llarg.
+- **Cada targeta i cada pregunta porta un identificador fix** (`id: 'gauss-03'`) i el progrés es guarda per identificador, no per posició. Així, en una actualització es poden afegir o reordenar targetes sense perdre el progrés.
+
+**Actualitzacions**
+1. Obre el fitxer existent i manté'n l'estructura, l'estil i les claus de `localStorage`.
+2. Afegeix o corregeix només el que s'ha demanat.
+3. Al final, digues què ha canviat.
+
+Si el fitxer és d'abans d'aquestes plantilles, pregunta si es vol passar a la plantilla nova o mantenir-lo com és.
+
+**Element especial:** s'afegeix allà on tingui més sentit, per exemple una calculadora, una simulació 3D o un gràfic concret. Si no encaixa amb el tipus triat, Nai ho explica abans de fer-ho.
+
+#### `agents/nai.md`
 - Capçalera: `model: opus`, `effort: high`, `tools: Read, Write, Edit, Glob, Grep, Bash`.
-- Descripció (perquè la triï automàticament): «Fa apunts de qualsevol assignatura a partir de PDF, fotos, diapositives o temari».
+- Descripció (perquè la triï automàticament): «Fa o actualitza apunts, formularis o targetes i qüestionaris en HTML a partir de PDF, fotos, diapositives o temari. Rep l'encàrrec ja decidit».
 - Instruccions:
-  1. Abans de començar, confirma l'encàrrec: assignatura, tema, pàgines i fitxers d'origen.
-  2. Llegeix **només** el material indicat.
-  3. Segueix la skill `disseny-apunts`: copia la plantilla i omple-la.
-  4. **No t'inventis teoria.** Si una cosa no és al material o en dubtes, marca-la amb un avís visible (⚠ «Per confirmar amb el professor»).
-  5. **Abans d'entregar:**
+  1. Llegeix **només** el material indicat.
+  2. Segueix la skill `disseny-apunts` amb la plantilla del tipus triat.
+  3. **No t'inventis teoria.** Si una cosa no és al material o en dubtes, marca-la amb un avís visible (⚠ «Per confirmar amb el professor»).
+  4. **Abans d'entregar:**
      - refés **tots** els càlculs i exemples amb Python;
      - compara la teoria amb el material original;
-     - fes una captura de les dues pàgines amb el navegador sense finestra (Edge a Windows: `msedge --headless --screenshot` i `--print-to-pdf`) i comprova que l'esquema faci entre 1 i 3 pàgines.
-  6. Desa els fitxers a la carpeta de l'assignatura: `<Tema> - Teoria.html` i `<Tema> - Esquema.html`.
-  7. Al final, **pregunta** si cal penjar-ho amb `penjar-html` (carpeta = assignatura).
+     - fes captures amb el navegador sense finestra (Edge a Windows: `msedge --headless --screenshot`) a mida d'iPad i, si és un formulari, també `--print-to-pdf` per comptar els fulls.
+  5. Desa els fitxers a la carpeta de l'assignatura, amb un nom que digui el tipus: `<Tema> - Apunts.html`, `<Tema> - Formulari.html` o `<Tema> - Targetes.html`.
+  6. Al final, **pregunta** (a través del xat principal) si cal penjar-ho amb `penjar-html` (carpeta = assignatura).
 
-**Prova:** un tema real que triï l'usuari.
+**Prova:** un tema real que triï l'usuari, **un cop amb cada tipus**.
 
-✋ L'usuari revisa el disseny i el rigor.
+✋ L'usuari revisa el disseny i el rigor de cada tipus.
 
 ### Pas 5 · Skill **Treballs**
 
@@ -328,8 +385,8 @@ Proposta tècnica, pensada per a 8 GB de RAM:
 
 | # | Pregunta | Recomanació |
 |---|---|---|
-| D1 | **Plantilla fixa o un tema visual per assignatura?** El pla demana una plantilla única, però els apunts que més agraden (Transport Aeri) tenen un tema visual propi. | L'estructura i els components, fixos. Per a cada assignatura només canvien la paleta i un detall de la capçalera. |
-| D2 | **MathJax o KaTeX?** El pla deia KaTeX, però tots els apunts actuals fan servir MathJax 3. | MathJax: ja està provat amb el visor de la tablet. KaTeX és més ràpid, però caldria tornar-ho a provar tot. |
-| D3 | **Han de funcionar sense internet?** Les fonts i MathJax es carreguen des d'internet. | Si el visor de la tablet sempre té connexió, deixar-ho com ara. Si no, incloure-ho dins del fitxer (fa l'HTML més gran). |
+| D1 | **Dins de cada tipus, un tema visual per assignatura?** Les tres plantilles tenen una estructura fixa, però els apunts que més agraden (Transport Aeri) tenen un tema visual propi. | L'estructura i els components, fixos. Per a cada assignatura només canvien la paleta i un detall de la capçalera. |
+| ~~D2~~ | ~~MathJax o KaTeX?~~ | **Decidit: MathJax 3 (SVG).** |
+| ~~D3~~ | ~~Han de funcionar sense internet?~~ | **Decidit: no importa.** Les fonts i MathJax es carreguen des d'internet. |
 | D4 | **Pujar també les skills a claude.ai?** Així Profe, Examen i Treballs també funcionarien als xats normals i a l'iPad. | Sí, al final, si l'usuari ho vol. |
 | D5 | **Aspecte de l'oficina** | Només al pas 9. |
